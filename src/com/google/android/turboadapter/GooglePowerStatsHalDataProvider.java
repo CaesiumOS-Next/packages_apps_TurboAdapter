@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-
 class GooglePowerStatsHalDataProvider extends GooglePowerDataProvider {
     static boolean sIsJniLoaded = false;
     Map mMethodMap;
@@ -32,18 +31,8 @@ class GooglePowerStatsHalDataProvider extends GooglePowerDataProvider {
         super("GooglePowerStatsHalDataProvider");
         HashMap map = new HashMap();
         this.mMethodMap = map;
-        map.put("getResidencies", new Supplier() { // from class: com.google.android.turboadapter.GooglePowerStatsHalDataProvider$$ExternalSyntheticLambda0
-            @Override // java.util.function.Supplier
-            public final Object get() {
-                return GooglePowerStatsHalDataProvider.getResidenciesNative();
-            }
-        });
-        this.mMethodMap.put("getRailEnergy", new Supplier() { // from class: com.google.android.turboadapter.GooglePowerStatsHalDataProvider$$ExternalSyntheticLambda1
-            @Override // java.util.function.Supplier
-            public final Object get() {
-                return GooglePowerStatsHalDataProvider.getRailEnergyNative();
-            }
-        });
+        map.put("getResidencies", () -> GooglePowerStatsHalDataProvider.getResidenciesNative());
+        this.mMethodMap.put("getRailEnergy", () -> GooglePowerStatsHalDataProvider.getRailEnergyNative());
     }
 
     @Override // com.google.android.turboadapter.GooglePowerDataProvider

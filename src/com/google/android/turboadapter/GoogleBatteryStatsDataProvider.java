@@ -33,8 +33,8 @@ class GoogleBatteryStatsDataProvider extends GooglePowerDataProvider {
         PowerDataResult.Builder builderNewBuilder = PowerDataResult.newBuilder();
         Optional wakeLockData = getWakeLockData((IBatteryStats) batteryStatsService.get());
         Objects.requireNonNull(builderNewBuilder);
-        wakeLockData.ifPresent(new GoogleBatteryStatsDataProvider$$ExternalSyntheticLambda0(builderNewBuilder));
-        getBluetoothData((IBatteryStats) batteryStatsService.get()).ifPresent(new GoogleBatteryStatsDataProvider$$ExternalSyntheticLambda0(builderNewBuilder));
+        wakeLockData.ifPresent(obj -> builderNewBuilder.mergeFrom((PowerDataResult) obj));
+        getBluetoothData((IBatteryStats) batteryStatsService.get()).ifPresent(obj -> builderNewBuilder.mergeFrom((PowerDataResult) obj));
         PowerDataResult powerDataResult = (PowerDataResult) builderNewBuilder.build();
         return powerDataResult.getPowerDataCount() == 0 ? Optional.empty() : Optional.of(powerDataResult);
     }

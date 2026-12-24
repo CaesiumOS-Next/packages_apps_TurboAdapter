@@ -17,6 +17,10 @@ public abstract class TurboAdapterAccessChecker {
     static final String TURBO_PACKAGE_NAME = "com.google.android.apps.turbo";
     static final String TURBO_PROD_KEY_DIGEST = "c91e8c545ff5f8ba6371bd88ba19fc26841d9ba5f4aea47b8f381df2b4d1ea41";
 
+    // TODO: SHA-256 (lowercase hex, no colons) of the certificate that signs your Turbo build.
+    // Left empty it matches nothing.
+    static final String TURBO_ROM_KEY_DIGEST = "";
+
     public static boolean isCallerAllowed(Context context, int i) {
         PackageManager packageManager = context.getPackageManager();
         String[] packagesForUid = packageManager.getPackagesForUid(i);
@@ -42,6 +46,9 @@ public abstract class TurboAdapterAccessChecker {
             ArrayList arrayList = new ArrayList();
             for (Signature signature : signingCertificateHistory) {
                 String strSignatureToSha256 = signatureToSha256(signature);
+                if (TURBO_ROM_KEY_DIGEST.equals(strSignatureToSha256)) {
+                    return true;
+                }
                 if (TURBO_PROD_KEY_DIGEST.equals(strSignatureToSha256)) {
                     return true;
                 }

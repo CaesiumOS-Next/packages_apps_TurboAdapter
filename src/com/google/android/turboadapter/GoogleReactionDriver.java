@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
-
 class GoogleReactionDriver {
     private static final String TAG = "GoogleReactionDriver";
     Map mReactions;
@@ -17,12 +16,7 @@ class GoogleReactionDriver {
     GoogleReactionDriver() {
         HashMap map = new HashMap();
         this.mReactions = map;
-        map.put("generatePasBugReport", new Function() { // from class: com.google.android.turboadapter.GoogleReactionDriver$$ExternalSyntheticLambda0
-            @Override // java.util.function.Function
-            public final Object apply(Object obj) {
-                return Boolean.valueOf(this.f$0.generatePasBugReport((String) obj));
-            }
-        });
+        map.put("generatePasBugReport", obj -> Boolean.valueOf(GoogleReactionDriver.this.generatePasBugReport((String) obj)));
     }
 
     public boolean triggerReaction(String str, String str2) {
