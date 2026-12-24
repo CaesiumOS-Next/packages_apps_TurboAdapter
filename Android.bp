@@ -1,0 +1,28 @@
+android_app {
+    name: "TurboAdapter",
+    srcs: [
+        "proto/*.proto",
+        "src/**/*.java",
+        "src/com/google/android/turboadapter/*.aidl",
+    ],
+    proto: {
+        type: "lite",
+    },
+    aidl: {
+        local_include_dirs: ["src"],
+    },
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    static_libs: [
+        "libprotobuf-java-lite",
+        // Add the module that provides
+        // com.google.android.systemui.googlebattery.AdaptiveChargingManager
+    ],
+    optimize: {
+        enabled: false,
+    },
+}
