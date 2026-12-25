@@ -40,7 +40,8 @@ class GooglePowerDataCollector {
             i = 1;
         } else {
             int i2 = 0;
-            for (Map.Entry entry : this.mMajorProviders.entrySet()) {
+            for (Object item : this.mMajorProviders.entrySet()) {
+                Map.Entry entry = (Map.Entry) item;
                 int iIntValue = ((Integer) entry.getKey()).intValue();
                 GooglePowerDataProvider googlePowerDataProvider = (GooglePowerDataProvider) entry.getValue();
                 if (googlePowerDataProvider == null) {

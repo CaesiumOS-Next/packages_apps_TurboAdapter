@@ -31,8 +31,8 @@ class GooglePowerStatsHalDataProvider extends GooglePowerDataProvider {
         super("GooglePowerStatsHalDataProvider");
         HashMap map = new HashMap();
         this.mMethodMap = map;
-        map.put("getResidencies", () -> GooglePowerStatsHalDataProvider.getResidenciesNative());
-        this.mMethodMap.put("getRailEnergy", () -> GooglePowerStatsHalDataProvider.getRailEnergyNative());
+        map.put("getResidencies", (Supplier<Object>) () -> GooglePowerStatsHalDataProvider.getResidenciesNative());
+        this.mMethodMap.put("getRailEnergy", (Supplier<Object>) () -> GooglePowerStatsHalDataProvider.getRailEnergyNative());
     }
 
     @Override // com.google.android.turboadapter.GooglePowerDataProvider
@@ -42,7 +42,8 @@ class GooglePowerStatsHalDataProvider extends GooglePowerDataProvider {
         }
         PowerDataResult.Builder builderNewBuilder = PowerDataResult.newBuilder();
         try {
-            for (Map.Entry entry : this.mMethodMap.entrySet()) {
+            for (Object item : this.mMethodMap.entrySet()) {
+                Map.Entry entry = (Map.Entry) item;
                 byte[] bArr = (byte[]) ((Supplier) entry.getValue()).get();
                 if (bArr == null) {
                     Log.e("GooglePowerStatsHalDataProvider", "Error getting data via native call: " + ((String) entry.getKey()));

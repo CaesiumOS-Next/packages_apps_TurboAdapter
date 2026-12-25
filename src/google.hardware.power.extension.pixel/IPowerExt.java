@@ -24,7 +24,7 @@ public interface IPowerExt extends IInterface {
             return new Proxy(iBinder);
         }
 
-        final class Proxy implements IPowerExt {
+        static final class Proxy implements IPowerExt {
             private IBinder mRemote;
             private int mCachedVersion = -1;
             private String mCachedHash = "-1";

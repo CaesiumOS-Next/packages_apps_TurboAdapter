@@ -19,8 +19,8 @@ android_app {
     system_ext_specific: true,
     static_libs: [
         "libprotobuf-java-lite",
-        // Add the module that provides
-        // com.google.android.systemui.googlebattery.AdaptiveChargingManager
+        "googlebattery-lib",
+        "vendor.google.google_battery-V5-java",
     ],
     optimize: {
         enabled: false,

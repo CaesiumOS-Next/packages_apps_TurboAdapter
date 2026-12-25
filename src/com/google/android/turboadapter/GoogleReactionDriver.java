@@ -16,7 +16,7 @@ class GoogleReactionDriver {
     GoogleReactionDriver() {
         HashMap map = new HashMap();
         this.mReactions = map;
-        map.put("generatePasBugReport", obj -> Boolean.valueOf(GoogleReactionDriver.this.generatePasBugReport((String) obj)));
+        map.put("generatePasBugReport", (Function<Object, Object>) obj -> Boolean.valueOf(GoogleReactionDriver.this.generatePasBugReport((String) obj)));
     }
 
     public boolean triggerReaction(String str, String str2) {

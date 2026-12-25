@@ -38,7 +38,7 @@ public interface IGoogleBattery extends IInterface {
             return new Proxy(iBinder);
         }
 
-        final class Proxy implements IGoogleBattery {
+        static final class Proxy implements IGoogleBattery {
             private IBinder mRemote;
             private int mCachedVersion = -1;
             private String mCachedHash = "-1";
