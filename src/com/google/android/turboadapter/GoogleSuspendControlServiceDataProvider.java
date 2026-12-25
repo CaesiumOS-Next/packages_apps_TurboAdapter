@@ -3,7 +3,6 @@ package com.google.android.turboadapter;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.SystemClock;
-import android.sysprop.SuspendProperties;
 import android.system.suspend.internal.ISuspendControlServiceInternal;
 import android.system.suspend.internal.SuspendInfo;
 import android.system.suspend.internal.WakeLockInfo;
@@ -126,6 +125,8 @@ class GoogleSuspendControlServiceDataProvider extends GooglePowerDataProvider {
     }
 
     int getShortSuspendThresholdMillis() {
-        return ((Integer) SuspendProperties.short_suspend_threshold_millis().orElse(DEFAULT_SHORT_SUSPEND_THRESHOLD_MILLIS)).intValue();
+        return android.os.SystemProperties.getInt(
+        "suspend.short_suspend_threshold_millis",
+        DEFAULT_SHORT_SUSPEND_THRESHOLD_MILLIS);
     }
 }

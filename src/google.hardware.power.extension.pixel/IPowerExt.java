@@ -10,7 +10,7 @@ import android.os.RemoteException;
 public interface IPowerExt extends IInterface {
     public static final String DESCRIPTOR = "google$hardware$power$extension$pixel$IPowerExt".replace('$', '.');
 
-    void setBoost(String str, int i);
+    void setBoost(String str, int i) throws RemoteException;
 
     public abstract class Stub extends Binder implements IPowerExt {
         public static IPowerExt asInterface(IBinder iBinder) {
@@ -39,7 +39,7 @@ public interface IPowerExt extends IInterface {
             }
 
             @Override // google.hardware.power.extension.pixel.IPowerExt
-            public void setBoost(String str, int i) {
+            public void setBoost(String str, int i) throws RemoteException {
                 Parcel parcelObtain = Parcel.obtain(asBinder());
                 try {
                     parcelObtain.writeInterfaceToken(IPowerExt.DESCRIPTOR);

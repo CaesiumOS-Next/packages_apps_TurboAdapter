@@ -284,7 +284,8 @@ public class GoogleBatteryService extends Service {
                 return null;
             }
             try {
-                return iGoogleBattery.getRelaxationData(j);
+                String[] data = iGoogleBattery.getRelaxationData(j);
+		return data == null ? null : java.util.Arrays.asList(data);
             } catch (ServiceSpecificException | RemoteException | IllegalArgumentException e) {
                 Log.e("GoogleBatteryService", "getting relaxation data failed", e);
                 return null;
